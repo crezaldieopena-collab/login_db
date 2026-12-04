@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101828">
+    <title>Sign in | PHP Login</title>
+    <style>
+        :root { color-scheme: light; --ink: #101828; --muted: #667085; --line: #d0d5dd; --accent: #635bff; --accent-dark: #5147e8; --danger: #b42318; --danger-bg: #fef3f2; }
+        * { box-sizing: border-box; }
+        body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 24px; color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: radial-gradient(circle at 15% 10%, rgba(99, 91, 255, .22), transparent 32%), radial-gradient(circle at 90% 90%, rgba(45, 212, 191, .18), transparent 28%), #f7f8fc; }
+        .login-shell { display: grid; grid-template-columns: minmax(260px, .9fr) minmax(320px, 1.1fr); width: min(920px, 100%); overflow: hidden; border: 1px solid rgba(255, 255, 255, .8); border-radius: 24px; background: #fff; box-shadow: 0 24px 70px rgba(16, 24, 40, .14); }
+        .intro { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 510px; padding: 44px; color: #fff; isolation: isolate; background: linear-gradient(145deg, #17112f 0%, #31266b 55%, #635bff 100%); }
+        .intro::before, .intro::after { position: absolute; z-index: -1; border-radius: 50%; content: ""; background: rgba(255, 255, 255, .1); }
+        .intro::before { width: 260px; height: 260px; top: -100px; right: -80px; }
+        .intro::after { width: 180px; height: 180px; bottom: -70px; left: -60px; }
+        .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 750; letter-spacing: .01em; }
+        .brand-mark { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; color: #241d55; font-weight: 900; background: #fff; }
+        .intro h1 { max-width: 360px; margin: 0 0 16px; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1.05; letter-spacing: -.045em; }
+        .intro p { max-width: 330px; margin: 0; color: rgba(255, 255, 255, .74); line-height: 1.7; }
+        .intro-note { margin: 0; color: rgba(255, 255, 255, .62); font-size: .82rem; }
+        .form-panel { padding: 56px clamp(28px, 6vw, 72px); }
+        .form-panel h2 { margin: 0 0 8px; font-size: 1.8rem; letter-spacing: -.03em; }
+        .subtitle { margin: 0 0 32px; color: var(--muted); line-height: 1.5; }
+        .field { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-size: .88rem; font-weight: 700; }
+        .input-wrap { position: relative; }
+        input { width: 100%; min-height: 50px; padding: 0 14px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); font: inherit; background: #fff; transition: border-color .2s, box-shadow .2s; }
+        .input-wrap input { padding-right: 80px; }
+        input::placeholder { color: #98a2b3; }
+        input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(99, 91, 255, .14); }
+        .toggle-password { position: absolute; top: 50%; right: 12px; padding: 4px; border: 0; color: var(--accent-dark); font: inherit; font-size: .78rem; font-weight: 750; background: transparent; cursor: pointer; transform: translateY(-50%); }
+        .toggle-password:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .submit-button { width: 100%; min-height: 50px; margin-top: 4px; border: 0; border-radius: 10px; color: #fff; font: inherit; font-weight: 750; background: var(--accent); box-shadow: 0 8px 18px rgba(99, 91, 255, .25); cursor: pointer; transition: background .2s, transform .2s, box-shadow .2s; }
+        .submit-button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+        .submit-button:focus-visible { outline: 3px solid rgba(99, 91, 255, .3); outline-offset: 3px; }
+        .submit-button:active { transform: translateY(0); }
+        .message { margin: 18px 0 0; padding: 11px 12px; border-radius: 9px; color: var(--danger); font-size: .88rem; line-height: 1.4; background: var(--danger-bg); }
+        .message:empty { display: none; }
+        .demo-note { margin: 28px 0 0; padding-top: 18px; border-top: 1px solid #eaecf0; color: var(--muted); font-size: .8rem; line-height: 1.5; text-align: center; }
+        .demo-note strong { color: var(--ink); }
+        @media (max-width: 680px) { body { padding: 14px; } .login-shell { display: block; border-radius: 18px; } .intro { min-height: auto; padding: 28px; gap: 54px; } .intro h1 { font-size: 2.25rem; } .intro-note { display: none; } .form-panel { padding: 34px 28px 30px; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+    </style>
+</head>
+<body>
+    <main class="login-shell">
+        <section class="intro" aria-labelledby="intro-title">
+            <div class="brand"><span class="brand-mark" aria-hidden="true">P</span> PHP Login</div>
+            <div><h1 id="intro-title">Good to see you again.</h1><p>Sign in to continue to your account and pick up where you left off.</p></div>
+            <p class="intro-note">Secure access · Simple experience</p>
+        </section>
+        <section class="form-panel" aria-labelledby="login-title">
+            <h2 id="login-title">Welcome back</h2>
+            <p class="subtitle">Enter your details below to sign in.</p>
+            <form action="login.php" method="post">
+                <div class="field"><label for="username">Username</label><input type="text" id="username" name="username" placeholder="Enter your username" autocomplete="username" required autofocus></div>
+                <div class="field"><label for="password">Password</label><div class="input-wrap"><input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password" required><button class="toggle-password" type="button" aria-controls="password" aria-label="Show password">Show</button></div></div>
+                <button class="submit-button" type="submit">Sign in</button>
+            </form>
+            <p class="message" id="message" role="alert" aria-live="polite"></p>
+            <p class="demo-note">Demo account: <strong>admin</strong> / <strong>admin123</strong></p>
+        </section>
+    </main>
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const message = document.getElementById('message');
+        const password = document.getElementById('password');
+        const togglePassword = document.querySelector('.toggle-password');
+        const error = params.get('error');
+        if (error) message.textContent = error;
+        togglePassword.addEventListener('click', () => {
+            const isHidden = password.type === 'password';
+            password.type = isHidden ? 'text' : 'password';
+            togglePassword.textContent = isHidden ? 'Hide' : 'Show';
+            togglePassword.setAttribute('aria-label', `${isHidden ? 'Hide' : 'Show'} password`);
+        });
+    </script>
+</body>
+</html>
